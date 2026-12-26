@@ -1094,21 +1094,6 @@ body {
     opacity: 0.6;
 }
 
-.right-menu-arrow {
-    width: auto !important;
-    height: auto !important;
-
-    border: none !important;
-    border-radius: 0 !important;
-
-    font-family: Georgia, serif;
-    font-size: 0.85rem;
-
-    color: var(--gold-dark);
-
-    justify-self: center;
-}
-
 /* MOBILE */
 
 @media (max-width: 700px) {
@@ -4021,12 +4006,6 @@ color: var(--gold);
     opacity: 0.55;
 }
 
-.hotel-card-arrow {
-    font-family: Georgia, serif;
-    font-size: 0.85rem;
-    color: var(--gold-dark);
-}
-
 @media (max-width: 700px) {
 
     .hotels-section {
@@ -4196,12 +4175,6 @@ color: var(--gold);
 
     color: var(--brown);
     opacity: 0.55;
-}
-
-.beauty-card-arrow {
-    font-family: Georgia, serif;
-    font-size: 0.85rem;
-    color: var(--gold-dark);
 }
 
 @media (max-width: 700px) {
