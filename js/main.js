@@ -197,7 +197,6 @@ function updateNavigation() {
 
 }
 
-
 /* =========================================================
    MÚSICA
 ========================================================= */
@@ -210,14 +209,25 @@ function toggleMusic(forcePlay = null) {
     const shouldPlay = forcePlay !== null ? forcePlay : !musicPlaying;
 
     if (shouldPlay) {
-        weddingMusic.volume = 0.4; // Volume ambiente (40%)
-        weddingMusic.play().then(() => {
-            musicPlaying = true;
-            musicButton.textContent = "◼";
-            musicButton.setAttribute("aria-label", "Pausar música");
-        }).catch((err) => {
-            console.log("Reprodução aguardando interação:", err);
-        });
+        try {
+            weddingMusic.volume = 0.4; // No iOS é ignorado, mas no Android/PC mantém 40%
+        } catch (e) {}
+
+        const playPromise = weddingMusic.play();
+        if (playPromise !== undefined) {
+            playPromise
+                .then(() => {
+                    musicPlaying = true;
+                    musicButton.textContent = "◼";
+                    musicButton.setAttribute("aria-label", "Pausar música");
+                })
+                .catch((err) => {
+                    console.log("Reprodução aguardando interação:", err);
+                    musicPlaying = false;
+                    musicButton.textContent = "♫";
+                    musicButton.setAttribute("aria-label", "Ativar música");
+                });
+        }
     } else {
         weddingMusic.pause();
         musicPlaying = false;
@@ -226,10 +236,12 @@ function toggleMusic(forcePlay = null) {
     }
 }
 
-musicButton.addEventListener("click", () => {
-    toggleMusic();
-});
-
+// Evento do botão de música (tocar / pausar)
+if (musicButton) {
+    musicButton.addEventListener("click", () => {
+        toggleMusic();
+    });
+}
 
 /* =========================================================
    GALERIA DE FOTOS E VÍDEOS
